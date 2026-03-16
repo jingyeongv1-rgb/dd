@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"/>
+<title>KIM'S CLUB VM 체크리스트</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;background:#f0f0f0;display:flex;justify-content:center;min-height:100vh;}
+  .phone{width:100%;max-width:430px;min-height:100vh;background:white;position:relative;overflow-x:hidden;}
+
+  /* Header */
+  .header{background:white;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #f0f0f0;position:sticky;top:0;z-index:100;}
+  .header-title{font-size:15px;font-weight:700;color:#1a1a1a;letter-spacing:0.5px;}
+  .header-icon{background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;}
+  .header-back{background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;}
+
+  /* Screens */
+  .screen{display:none;flex-direction:column;min-height:calc(100vh - 56px);}
+  .screen.active{display:flex;}
+
+  /* Main screen */
+  .main-body{padding:32px 24px 40px;flex:1;}
+  .main-icon{width:60px;height:60px;background:#fff0f0;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
+  .main-title-black{font-size:30px;font-weight:700;color:#1a1a1a;line-height:1.2;}
+  .main-title-red{font-size:30px;font-weight:900;color:#e53935;line-height:1.3;}
+  .main-subtitle{font-size:14px;color:#888;margin:8px 0 36px;line-height:1.5;}
+  .section-label{font-size:12px;font-weight:600;color:#aaa;letter-spacing:0.5px;margin:0 0 10px;}
+
+  .btn-primary{background:#e53935;border-radius:20px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;cursor:pointer;border:none;width:100%;text-align:left;transition:opacity .15s;}
+  .btn-primary:active{opacity:.85;}
+  .btn-primary-icon{width:44px;height:44px;background:rgba(255,255,255,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .btn-primary-title{font-size:18px;font-weight:800;color:white;margin:0;}
+  .btn-primary-sub{font-size:12px;color:rgba(255,255,255,0.8);margin:2px 0 0;}
+
+  .btn-secondary{background:white;border:1.5px solid #e8e8e8;border-radius:20px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;cursor:pointer;width:100%;text-align:left;transition:background .15s;}
+  .btn-secondary:active{background:#fafafa;}
+  .btn-secondary-icon{width:44px;height:44px;background:#f5f5f5;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .btn-secondary-title{font-size:17px;font-weight:700;color:#1a1a1a;margin:0;}
+  .btn-secondary-sub{font-size:12px;color:#aaa;margin:2px 0 0;}
+
+  .btn-admin{background:#f9f9f9;border:1.5px solid #eee;border-radius:18px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;cursor:pointer;width:100%;text-align:left;}
+  .btn-admin-icon{width:40px;height:40px;background:white;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid #eee;flex-shrink:0;}
+  .btn-admin-title{font-size:16px;font-weight:700;color:#1a1a1a;margin:0;}
+  .btn-admin-sub{font-size:12px;color:#aaa;margin:2px 0 0;}
+
+  .btn-manual{border:1.5px solid #e8e8e8;border-radius:16px;padding:13px 20px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:white;width:100%;transition:background .15s;}
+  .btn-manual:active{background:#fafafa;}
+  .btn-manual span{font-size:14px;font-weight:600;color:#666;}
+
+  .btn-row{display:flex;align-items:center;gap:14px;}
+  .btn-text{flex:1;}
+
+  /* New checklist screen */
+  .filter-bar{padding:16px 20px;background:white;border-bottom:1px solid #f0f0f0;position:sticky;top:56px;z-index:90;}
+  .branch-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .branch-select{flex:1;background:#f5f5f5;border:none;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:600;color:#1a1a1a;outline:none;cursor:pointer;font-family:inherit;}
+
+  .tab-group{display:flex;gap:2px;background:#f0f0f0;padding:4px;border-radius:16px;margin-bottom:14px;}
+  .tab-btn{flex:1;padding:10px 0;border:none;background:transparent;border-radius:12px;font-size:13px;font-weight:700;color:#999;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:4px;transition:all .15s;position:relative;}
+  .tab-btn.active{background:white;color:#e53935;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+  .tab-btn.active-ad{background:white;color:#f57c00;}
+  .tab-btn.active-clean{background:white;color:#2e7d32;}
+  .badge{position:absolute;top:-6px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#e53935;color:white;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+
+  .year-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .year-chip{background:#f5f5f5;border-radius:12px;padding:8px 14px;font-size:14px;font-weight:700;color:#333;flex-shrink:0;}
+  .month-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;}
+  .month-scroll::-webkit-scrollbar{display:none;}
+  .month-btn{flex-shrink:0;padding:8px 14px;border-radius:12px;border:none;background:#f5f5f5;font-size:13px;font-weight:700;color:#999;cursor:pointer;font-family:inherit;transition:all .15s;}
+  .month-btn.active{background:#e53935;color:white;}
+
+  .checklist-body{padding:24px 20px;flex:1;}
+  .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;}
+  .empty-icon{width:72px;height:72px;background:#fff0f0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+  .empty-title{font-size:20px;font-weight:700;color:#1a1a1a;margin-bottom:6px;}
+  .empty-sub{font-size:14px;color:#aaa;}
+
+  /* Category screen */
+  .category-header{padding:20px 20px 8px;}
+  .category-meta{font-size:11px;font-weight:700;color:#e53935;margin-bottom:4px;}
+  .category-title{font-size:24px;font-weight:900;color:#1a1a1a;}
+  .category-list{padding:8px 20px 40px;display:flex;flex-direction:column;gap:10px;}
+  .category-card{background:white;border:2px solid #eee;border-radius:24px;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .15s;}
+  .category-card:active{background:#fafafa;border-color:#e53935;}
+  .category-name{font-size:26px;font-weight:800;color:#1a1a1a;}
+  .category-right{display:flex;align-items:center;gap:10px;}
+  .count-badge{width:28px;height:28px;border-radius:50%;background:#e53935;color:white;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+
+  /* Staff Dashboard */
+  .dash-filter{padding:16px 20px;background:white;border-bottom:1px solid #f0f0f0;position:sticky;top:56px;z-index:90;}
+  .dash-tab-group{display:flex;gap:2px;background:#f0f0f0;padding:4px;border-radius:16px;margin-bottom:12px;}
+  .dash-tab{flex:1;padding:10px 0;border:none;background:transparent;border-radius:12px;font-size:13px;font-weight:700;color:#999;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:4px;}
+  .dash-tab.active{background:white;color:#e53935;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+
+  .card-checklist{background:white;border-radius:24px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #f0f0f0;margin-bottom:14px;}
+  .card-photo{width:100%;height:180px;background:#f5f5f5;object-fit:cover;}
+  .card-photo-empty{width:100%;height:130px;background:#f5f5f5;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ccc;}
+  .card-content{padding:18px 18px 14px;}
+  .card-badge-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
+  .badge-category{background:#fff0f0;color:#e53935;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;}
+  .badge-ad{background:#fff8e1;color:#f57c00;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;border:1px solid #ffe082;}
+  .card-title{font-size:18px;font-weight:900;color:#1a1a1a;margin-bottom:4px;}
+  .card-date{font-size:12px;color:#aaa;margin-bottom:12px;}
+  .score-badge{padding:6px 12px;border-radius:12px;font-size:14px;font-weight:900;border:1.5px solid;}
+  .score-high{background:#e8f5e9;border-color:#a5d6a7;color:#2e7d32;}
+  .score-mid{background:#fff8e1;border-color:#ffe082;color:#f57c00;}
+  .score-low{background:#ffebee;border-color:#ef9a9a;color:#c62828;}
+  .score-none{background:#f5f5f5;border-color:#e0e0e0;color:#9e9e9e;}
+  .btn-edit{flex:1;padding:12px;border-radius:14px;border:2px solid #eee;background:#f5f5f5;font-size:14px;font-weight:700;color:#333;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;}
+  .btn-delete{padding:12px 18px;border-radius:14px;border:2px solid #ffcdd2;background:#fff5f5;font-size:14px;font-weight:700;color:#e53935;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;}
+
+  /* Admin Login */
+  .login-wrap{padding:60px 32px 40px;display:flex;flex-direction:column;align-items:center;gap:0;flex:1;}
+  .login-icon{width:80px;height:80px;background:#e53935;border-radius:28px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 8px 24px rgba(229,57,53,.3);}
+  .login-title{font-size:28px;font-weight:900;color:#1a1a1a;margin-bottom:6px;}
+  .login-sub{font-size:15px;color:#aaa;margin-bottom:40px;}
+  .login-input-wrap{position:relative;width:100%;margin-bottom:14px;}
+  .login-input{width:100%;padding:18px 56px 18px 20px;border-radius:18px;border:2px solid #eee;font-size:18px;font-weight:700;background:white;outline:none;font-family:inherit;transition:border .15s;}
+  .login-input:focus{border-color:#e53935;}
+  .eye-btn{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#aaa;}
+  .login-btn{width:100%;padding:18px;border-radius:18px;background:#e53935;border:none;font-size:18px;font-weight:900;color:white;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(229,57,53,.3);transition:opacity .15s;}
+  .login-btn:active{opacity:.85;}
+  .back-btn{margin-top:16px;width:100%;padding:16px;border-radius:18px;background:#f5f5f5;border:none;font-size:16px;font-weight:700;color:#555;cursor:pointer;font-family:inherit;}
+
+  svg{flex-shrink:0;}
+  .flex-row{display:flex;align-items:center;gap:10px;}
+  .flex-1{flex:1;}
+
+  /* Manual bottom sheet */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:flex-end;justify-content:center;}
+  .overlay.open{display:flex;}
+  .sheet{background:white;border-radius:28px 28px 0 0;width:100%;max-width:430px;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;}
+  .sheet-header{padding:20px 24px 16px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+  .sheet-title{font-size:18px;font-weight:800;color:#1a1a1a;display:flex;align-items:center;gap:8px;}
+  .sheet-close{width:36px;height:36px;border-radius:10px;background:#f5f5f5;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .sheet-body{overflow-y:auto;padding:8px 24px 40px;}
+  .manual-item{margin-bottom:14px;border:1.5px solid #eee;border-radius:18px;overflow:hidden;}
+  .manual-toggle{width:100%;padding:14px 18px;background:white;border:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:inherit;text-align:left;}
+  .manual-toggle-title{font-size:13px;font-weight:800;color:#e53935;}
+  .manual-toggle-sub{font-size:11px;color:#aaa;margin-top:2px;}
+  .manual-content{padding:0 18px 16px;border-top:1px solid #f0f0f0;display:none;}
+  .manual-content.open{display:block;}
+  .manual-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f9f9f9;}
+  .step-num{width:22px;height:22px;border-radius:50%;background:#fff0f0;color:#e53935;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+  .step-text{font-size:13px;color:#444;line-height:1.5;flex:1;}
+
+
+  /* Admin screen */
+  .admin-tab-bar{display:flex;background:white;border-bottom:2px solid #f0f0f0;position:sticky;top:56px;z-index:90;}
+  .admin-tab{flex:1;padding:14px 0;border:none;background:transparent;font-size:13px;font-weight:700;color:#bbb;cursor:pointer;font-family:inherit;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px;}
+  .admin-tab.active{color:#e53935;border-bottom-color:#e53935;}
+  .admin-panel{display:none;flex-direction:column;flex:1;}
+  .admin-panel.active{display:flex;}
+  .admin-filter{padding:12px 20px;background:#fafafa;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .filter-chip{padding:7px 14px;border-radius:20px;border:1.5px solid #e8e8e8;background:white;font-size:12px;font-weight:700;color:#888;cursor:pointer;font-family:inherit;transition:all .15s;}
+  .filter-chip.active{background:#e53935;border-color:#e53935;color:white;}
+  .guide-list{padding:16px 20px 80px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .guide-card{background:white;border:1.5px solid #eee;border-radius:20px;overflow:hidden;display:flex;}
+  .guide-thumb{width:88px;min-height:88px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .guide-info{padding:13px 14px;flex:1;}
+  .guide-cat{font-size:10px;font-weight:800;color:#e53935;margin-bottom:3px;}
+  .guide-name{font-size:15px;font-weight:800;color:#1a1a1a;margin-bottom:3px;}
+  .guide-date{font-size:11px;color:#bbb;}
+  .guide-actions{display:flex;gap:6px;margin-top:8px;}
+  .guide-btn{padding:5px 10px;border-radius:8px;border:1.5px solid #eee;background:#f5f5f5;font-size:11px;font-weight:700;color:#555;cursor:pointer;font-family:inherit;}
+  .guide-btn.red{border-color:#ffcdd2;background:#fff5f5;color:#e53935;}
+  .fab{position:fixed;bottom:28px;right:max(20px,calc(50vw - 195px));width:52px;height:52px;border-radius:50%;background:#e53935;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(229,57,53,.35);z-index:150;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+  .stat-card{background:#f9f9f9;border-radius:16px;padding:14px 12px;text-align:center;}
+  .stat-label{font-size:11px;color:#aaa;font-weight:600;margin-bottom:5px;}
+  .stat-val{font-size:22px;font-weight:900;color:#1a1a1a;}
+  .stat-val.red{color:#e53935;}
+  .stat-val.green{color:#2e7d32;}
+  .stat-val.orange{color:#f57c00;}
+  .review-card{background:white;border:1.5px solid #eee;border-radius:20px;margin-bottom:12px;overflow:hidden;}
+  .review-card-header{padding:14px 16px 8px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  .review-branch{font-size:16px;font-weight:900;color:#1a1a1a;}
+  .review-meta{font-size:11px;color:#aaa;margin-top:2px;}
+  .score-pill{padding:5px 12px;border-radius:20px;font-size:13px;font-weight:900;border:1.5px solid;}
+  .score-pill.high{background:#e8f5e9;border-color:#a5d6a7;color:#2e7d32;}
+  .score-pill.mid{background:#fff8e1;border-color:#ffe082;color:#f57c00;}
+  .score-pill.low{background:#ffebee;border-color:#ef9a9a;color:#c62828;}
+  .score-pill.none{background:#f5f5f5;border-color:#e0e0e0;color:#9e9e9e;}
+  .review-items{padding:0 16px 4px;}
+  .review-item{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f5f5f5;}
+  .review-item:last-child{border-bottom:none;}
+  .review-item-name{font-size:13px;color:#444;font-weight:600;}
+  .bar-wrap{width:80px;height:6px;background:#f0f0f0;border-radius:6px;overflow:hidden;display:inline-block;}
+  .bar-fill{height:100%;border-radius:6px;display:block;}
+  .bar-high{background:#4caf50;}
+  .bar-mid{background:#ffc107;}
+  .bar-low{background:#f44336;}
+  .item-score-num{font-size:12px;font-weight:800;min-width:28px;text-align:right;}
+  .review-footer{padding:8px 16px 14px;display:flex;gap:8px;align-items:center;}
+  .comment-input{flex:1;padding:10px 14px;border-radius:14px;border:1.5px solid #eee;font-size:13px;font-family:inherit;outline:none;background:#fafafa;}
+  .comment-input:focus{border-color:#e53935;background:white;}
+  .comment-send{padding:10px 16px;border-radius:14px;background:#e53935;border:none;font-size:13px;font-weight:700;color:white;cursor:pointer;font-family:inherit;white-space:nowrap;}
+  .eval-score-row{display:flex;gap:6px;align-items:center;padding:0 16px 12px;flex-wrap:wrap;}
+  .eval-btn{padding:6px 12px;border-radius:20px;border:1.5px solid #e8e8e8;background:white;font-size:12px;font-weight:700;color:#888;cursor:pointer;font-family:inherit;transition:all .15s;}
+  .eval-btn.selected{background:#e53935;border-color:#e53935;color:white;}
+  .comment-bubble{background:#fff0f0;border-radius:12px;padding:8px 12px;margin:0 16px 8px;font-size:12px;color:#c62828;font-weight:600;}
+  @media(min-width:430px){
+    .overlay .sheet{max-width:430px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER (shared, updated by JS) -->
+<div class="phone">
+  <div class="header" id="header">
+    <button class="header-back" id="header-back" onclick="goBack()" style="visibility:hidden;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <span class="header-title" id="header-title">KIMS CLUB</span>
+    <button class="header-icon" onclick="">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- ====== SCREEN: MAIN ====== -->
+  <div class="screen active" id="screen-main">
+    <div class="main-body">
+      <div class="main-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <p class="main-title-black">디지털 VM</p>
+      <p class="main-title-red">체크리스트</p>
+      <p class="main-subtitle">모바일 현장 점검 및 VMD 관리 시스템</p>
+
+      <p class="section-label">현장  직원</p>
+
+      <button class="btn-primary" onclick="goTo('screen-new')">
+        <div class="btn-row">
+          <div class="btn-primary-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="btn-text">
+            <p class="btn-primary-title">새 점검 등록</p>
+            <p class="btn-primary-sub">현장 점검 시작하기</p>
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <button class="btn-secondary" onclick="goTo('screen-staff')">
+        <div class="btn-row">
+          <div class="btn-secondary-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              <path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>
+            </svg>
+          </div>
+          <div class="btn-text">
+            <p class="btn-secondary-title">점검 월별 피드백</p>
+            <p class="btn-secondary-sub">수정 및 삭제 가능</p>
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <p class="section-label" style="margin-top:10px;">VMD 관리자</p>
+
+      <button class="btn-admin" onclick="goTo('screen-login')">
+        <div class="btn-row">
+          <div class="btn-admin-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="btn-text">
+            <p class="btn-admin-title">관리자 메뉴</p>
+            <p class="btn-admin-sub">진열 가이드 · 대시보드</p>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <button class="btn-manual" onclick="openManual()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>사용 매뉴얼 보기</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN: NEW CHECKLIST ====== -->
+  <div class="screen" id="screen-new">
+    <div class="filter-bar">
+      <div class="branch-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 5-8 13-8 13S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <select class="branch-select" id="branch-select" onchange="onBranchChange(this.value)">
+          <option value="">지점 선택</option>
+          <optgroup label="대형점">
+            <option>강남</option><option>강서</option><option>야탑</option><option>불광</option>
+            <option>송파</option><option>부천</option><option>평촌</option><option>분당</option><option>신구로</option>
+          </optgroup>
+          <optgroup label="중형점">
+            <option>구의</option><option>유성</option><option>일산</option><option>수성</option>
+            <option>광명</option><option>쇼핑</option><option>해운대</option><option>산본</option>
+            <option>동수원</option><option>괴정</option>
+          </optgroup>
+          <optgroup label="소형점">
+            <option>부산대</option><option>인천</option><option>안양</option><option>고잔</option>
+            <option>중계</option><option>김포</option><option>강북</option><option>청주</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="tab-group">
+        <button class="tab-btn active" id="tab-vm" onclick="switchTab('vm')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          VM 점검
+          <span class="badge" id="badge-vm">3</span>
+        </button>
+        <button class="tab-btn" id="tab-ad" onclick="switchTab('ad')">
+          📢 광고 점검
+          <span class="badge" id="badge-ad">2</span>
+        </button>
+        <button class="tab-btn" id="tab-clean" onclick="switchTab('clean')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
+          청소
+        </button>
+      </div>
+
+      <div class="year-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        <span class="year-chip">2026년</span>
+      </div>
+      <div class="month-scroll" id="month-scroll">
+        <button class="month-btn" onclick="selectMonth(this,1)">1월</button>
+        <button class="month-btn" onclick="selectMonth(this,2)">2월</button>
+        <button class="month-btn active" onclick="selectMonth(this,3)">3월</button>
+        <button class="month-btn" onclick="selectMonth(this,4)">4월</button>
+        <button class="month-btn" onclick="selectMonth(this,5)">5월</button>
+        <button class="month-btn" onclick="selectMonth(this,6)">6월</button>
+        <button class="month-btn" onclick="selectMonth(this,7)">7월</button>
+        <button class="month-btn" onclick="selectMonth(this,8)">8월</button>
+        <button class="month-btn" onclick="selectMonth(this,9)">9월</button>
+        <button class="month-btn" onclick="selectMonth(this,10)">10월</button>
+        <button class="month-btn" onclick="selectMonth(this,11)">11월</button>
+        <button class="month-btn" onclick="selectMonth(this,12)">12월</button>
+      </div>
+    </div>
+
+    <div class="empty-state" id="new-empty">
+      <div class="empty-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 5-8 13-8 13S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <p class="empty-title">지점을 선택해주세요</p>
+      <p class="empty-sub">점검을 등록할 지점을 먼저 선택하세요</p>
+    </div>
+
+    <div class="category-list" id="new-category-list" style="display:none;">
+      <div style="padding:4px 0 8px;">
+        <p class="category-meta" id="cat-meta">2026년 3월 · 강남점 · VM 점검</p>
+        <p class="category-title">카테고리 선택</p>
+      </div>
+      <div class="category-card" onclick="goTo('screen-main')">
+        <span class="category-name">농산</span>
+        <div class="category-right">
+          <div class="count-badge">2</div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+      </div>
+      <div class="category-card" onclick="goTo('screen-main')">
+        <span class="category-name">수산</span>
+        <div class="category-right">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+      </div>
+      <div class="category-card" onclick="goTo('screen-main')">
+        <span class="category-name">축산</span>
+        <div class="category-right">
+          <div class="count-badge">1</div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+      </div>
+      <div class="category-card" onclick="goTo('screen-main')">
+        <span class="category-name">공산</span>
+        <div class="category-right">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN: STAFF DASHBOARD ====== -->
+  <div class="screen" id="screen-staff">
+    <div class="dash-filter">
+      <div class="branch-row" style="margin-bottom:12px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 5-8 13-8 13S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <select class="branch-select">
+          <option value="">지점 선택</option>
+          <optgroup label="대형점">
+            <option>강남</option><option>강서</option><option>야탑</option><option>불광</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="dash-tab-group">
+        <button class="dash-tab active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          VM 점검
+        </button>
+        <button class="dash-tab">📢 광고 점검</button>
+        <button class="dash-tab">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05c0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3"/></svg>
+          청소
+        </button>
+      </div>
+      <div class="year-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        <span class="year-chip">2026년</span>
+      </div>
+      <div class="month-scroll">
+        <button class="month-btn" onclick="selectMonth(this,1)">1월</button>
+        <button class="month-btn" onclick="selectMonth(this,2)">2월</button>
+        <button class="month-btn active" onclick="selectMonth(this,3)">3월</button>
+        <button class="month-btn" onclick="selectMonth(this,4)">4월</button>
+        <button class="month-btn" onclick="selectMonth(this,5)">5월</button>
+        <button class="month-btn" onclick="selectMonth(this,6)">6월</button>
+        <button class="month-btn" onclick="selectMonth(this,7)">7월</button>
+        <button class="month-btn" onclick="selectMonth(this,8)">8월</button>
+      </div>
+    </div>
+
+    <div style="padding:20px;flex:1;">
+      <!-- Sample cards -->
+      <div class="card-checklist">
+        <div class="card-photo-empty">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <p style="font-size:12px;color:#ccc;margin-top:6px;">사진 없음</p>
+        </div>
+        <div class="card-content">
+          <div class="card-badge-row">
+            <span class="badge-category">농산</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+            <p class="card-title">강남점 <span style="font-weight:400;color:#888;font-size:16px;">| 딸기</span></p>
+            <span class="score-badge score-high">92점</span>
+          </div>
+          <p class="card-date">2026년 3월 · 3월 점검</p>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <button class="btn-edit">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
+              수정
+            </button>
+            <button class="btn-delete">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              삭제
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-checklist">
+        <div class="card-photo-empty">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <p style="font-size:12px;color:#ccc;margin-top:6px;">사진 없음</p>
+        </div>
+        <div class="card-content">
+          <div class="card-badge-row">
+            <span class="badge-category">수산</span>
+            <span class="badge-ad">📢 광고점검</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+            <p class="card-title">강남점 <span style="font-weight:400;color:#888;font-size:16px;">| 고등어</span></p>
+            <span class="score-badge score-mid">68점</span>
+          </div>
+          <p class="card-date">2026년 3월 · 3월 점검</p>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <button class="btn-edit">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
+              수정
+            </button>
+            <button class="btn-delete">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              삭제
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;padding:16px 0 40px;">
+        <p style="font-size:13px;color:#ccc;font-weight:500;">지점을 선택하면 점검 기록이 표시됩니다</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN: LOGIN ====== -->
+  <div class="screen" id="screen-login">
+    <div class="login-wrap">
+      <div class="login-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <p class="login-title">VMD 관리자</p>
+      <p class="login-sub">진열 가이드 관리 시스템</p>
+
+      <div class="login-input-wrap">
+        <input class="login-input" id="pw-input" type="password" placeholder="관리자 비밀번호"/>
+        <button class="eye-btn" onclick="togglePw()">
+          <svg id="eye-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="login-btn" onclick="doLogin()">로그인</button>
+      <button class="back-btn" onclick="goBack()">돌아가기</button>
+    </div>
+  </div>
+
+
+  <!-- ====== SCREEN: ADMIN ====== -->
+  <div class="screen" id="screen-admin">
+    <!-- 탭바: 가이드 관리 / 상품 관리 / 대시보드 -->
+    <div class="admin-tab-bar">
+      <button class="admin-tab active" id="atab-guide" onclick="switchAdminTab('guide')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        가이드 관리
+      </button>
+      <button class="admin-tab" id="atab-product" onclick="switchAdminTab('product')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        상품 관리
+      </button>
+      <button class="admin-tab" id="atab-dash" onclick="switchAdminTab('dash')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        대시보드
+      </button>
+    </div>
+
+    <!-- 패널: 가이드 관리 -->
+    <div class="admin-panel active" id="apanel-guide">
+      <div class="admin-filter">
+        <button class="filter-chip active" onclick="filterCat(this,'전체')">전체</button>
+        <button class="filter-chip" onclick="filterCat(this,'농산')">농산</button>
+        <button class="filter-chip" onclick="filterCat(this,'수산')">수산</button>
+        <button class="filter-chip" onclick="filterCat(this,'축산')">축산</button>
+        <button class="filter-chip" onclick="filterCat(this,'공산')">공산</button>
+      </div>
+      <div class="guide-list">
+        <div class="guide-card">
+          <div class="guide-thumb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <div class="guide-info">
+            <p class="guide-cat">농산</p>
+            <p class="guide-name">딸기 진열 가이드</p>
+            <p class="guide-date">2026.03.01 등록</p>
+            <div class="guide-actions">
+              <button class="guide-btn">수정</button>
+              <button class="guide-btn red">삭제</button>
+            </div>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-thumb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <div class="guide-info">
+            <p class="guide-cat">수산</p>
+            <p class="guide-name">고등어 VMD 기준</p>
+            <p class="guide-date">2026.02.15 등록</p>
+            <div class="guide-actions">
+              <button class="guide-btn">수정</button>
+              <button class="guide-btn red">삭제</button>
+            </div>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-thumb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <div class="guide-info">
+            <p class="guide-cat">축산</p>
+            <p class="guide-name">한우 냉장 진열 기준</p>
+            <p class="guide-date">2026.02.10 등록</p>
+            <div class="guide-actions">
+              <button class="guide-btn">수정</button>
+              <button class="guide-btn red">삭제</button>
+            </div>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-thumb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <div class="guide-info">
+            <p class="guide-cat">공산</p>
+            <p class="guide-name">라면류 진열 가이드</p>
+            <p class="guide-date">2026.01.20 등록</p>
+            <div class="guide-actions">
+              <button class="guide-btn">수정</button>
+              <button class="guide-btn red">삭제</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="fab" title="가이드 추가">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      </button>
+    </div>
+
+    <!-- 패널: 상품 관리 -->
+    <div class="admin-panel" id="apanel-product">
+      <div class="admin-filter">
+        <button class="filter-chip active" onclick="filterCat(this,'전체')">전체</button>
+        <button class="filter-chip" onclick="filterCat(this,'농산')">농산</button>
+        <button class="filter-chip" onclick="filterCat(this,'수산')">수산</button>
+        <button class="filter-chip" onclick="filterCat(this,'축산')">축산</button>
+        <button class="filter-chip" onclick="filterCat(this,'공산')">공산</button>
+      </div>
+      <div class="guide-list">
+        <div class="guide-card">
+          <div class="guide-thumb" style="background:#fff9e6;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f0b429" stroke-width="2" stroke-linecap="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </div>
+          <div class="guide-info">
+            <p class="guide-cat">농산</p>
+            <p class="guide-name">딸기 <span style="font-weight:400;color:#aaa;font-size:12px;">| 청설모 250g</span></p>
+            <p class="guide-date">점검 항목 4개 · VM 기준 등록됨</p>
+            <div class="guide-actions">
+              <button class="guide-btn">항목 편집</button>
+              <button class="guide-btn red">삭제</button>
+            </div>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-thumb" style="background:#e3f2fd;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1976d2" stroke-width="2" stroke-linecap="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </div>
+          <div class="guide-info">
+            <p class="guide-cat">수산</p>
+            <p class="guide-name">고등어 <span style="font-weight:400;color:#aaa;font-size:12px;">| 노르웨이산</span></p>
+            <p class="guide-date">점검 항목 5개 · 광고 연동</p>
+            <div class="guide-actions">
+              <button class="guide-btn">항목 편집</button>
+              <button class="guide-btn red">삭제</button>
+            </div>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-thumb" style="background:#fce4ec;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </div>
+          <div class="guide-info">
+            <p class="guide-cat">축산</p>
+            <p class="guide-name">한우 1++ <span style="font-weight:400;color:#aaa;font-size:12px;">| 냉장</span></p>
+            <p class="guide-date">점검 항목 6개 · VM 기준 등록됨</p>
+            <div class="guide-actions">
+              <button class="guide-btn">항목 편집</button>
+              <button class="guide-btn red">삭제</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="fab" title="상품 추가">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      </button>
+    </div>
+
+    <!-- 패널: 대시보드 -->
+    <div class="admin-panel" id="apanel-dash">
+      <div style="padding:14px 20px 0;display:flex;gap:8px;">
+        <select class="branch-select" style="flex:1;background:#f5f5f5;border:none;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;color:#1a1a1a;outline:none;cursor:pointer;font-family:inherit;" onchange="filterDash(this.value)">
+          <option value="">전체 지점</option>
+          <optgroup label="대형점">
+            <option>강남</option><option>강서</option><option>야탑</option><option>불광</option><option>송파</option>
+          </optgroup>
+          <optgroup label="중형점">
+            <option>구의</option><option>유성</option><option>일산</option><option>수성</option>
+          </optgroup>
+          <optgroup label="소형점">
+            <option>부산대</option><option>인천</option><option>안양</option>
+          </optgroup>
+        </select>
+      </div>
+      <div style="padding:8px 20px 4px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;">
+        <button class="month-btn active" onclick="selectMonth(this,3)">3월</button>
+        <button class="month-btn" onclick="selectMonth(this,2)">2월</button>
+        <button class="month-btn" onclick="selectMonth(this,1)">1월</button>
+      </div>
+
+      <div style="padding:12px 20px 80px;">
+        <!-- 요약 통계 -->
+        <div class="stat-grid">
+          <div class="stat-card">
+            <p class="stat-label">총 점검</p>
+            <p class="stat-val">24</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">평균 점수</p>
+            <p class="stat-val orange">78점</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">미평가</p>
+            <p class="stat-val red">6</p>
+          </div>
+        </div>
+
+        <p style="font-size:13px;font-weight:800;color:#1a1a1a;margin-bottom:10px;">점검 내역 · 평가</p>
+
+        <!-- 점검 카드 1 -->
+        <div class="review-card">
+          <div class="review-card-header">
+            <div>
+              <p class="review-branch">강남점</p>
+              <p class="review-meta">농산 · 딸기 · 2026.03.12 · 김현수</p>
+            </div>
+            <span class="score-pill high">92점</span>
+          </div>
+          <div class="review-items">
+            <div class="review-item">
+              <span class="review-item-name">진열 정확도</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-wrap"><div class="bar-fill bar-high" style="width:95%;"></div></div>
+                <span class="item-score-num" style="color:#2e7d32;">95</span>
+              </div>
+            </div>
+            <div class="review-item">
+              <span class="review-item-name">가격표 부착</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-wrap"><div class="bar-fill bar-high" style="width:90%;"></div></div>
+                <span class="item-score-num" style="color:#2e7d32;">90</span>
+              </div>
+            </div>
+            <div class="review-item">
+              <span class="review-item-name">청결 상태</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-wrap"><div class="bar-fill bar-mid" style="width:72%;"></div></div>
+                <span class="item-score-num" style="color:#f57c00;">72</span>
+              </div>
+            </div>
+          </div>
+          <div class="eval-score-row">
+            <span style="font-size:12px;font-weight:700;color:#aaa;margin-right:4px;">평가</span>
+            <button class="eval-btn selected" onclick="setEval(this)">우수 ★★★</button>
+            <button class="eval-btn" onclick="setEval(this)">양호 ★★</button>
+            <button class="eval-btn" onclick="setEval(this)">미흡 ★</button>
+          </div>
+          <div class="comment-bubble">💬 전반적으로 우수합니다. 청결 부분 보완 필요.</div>
+          <div class="review-footer">
+            <input class="comment-input" placeholder="관리자 코멘트 입력..."/>
+            <button class="comment-send">전송</button>
+          </div>
+        </div>
+
+        <!-- 점검 카드 2 -->
+        <div class="review-card">
+          <div class="review-card-header">
+            <div>
+              <p class="review-branch">강남점</p>
+              <p class="review-meta">수산 · 고등어 · 2026.03.11 · 이지은</p>
+            </div>
+            <span class="score-pill mid">68점</span>
+          </div>
+          <div class="review-items">
+            <div class="review-item">
+              <span class="review-item-name">진열 정확도</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-wrap"><div class="bar-fill bar-mid" style="width:70%;"></div></div>
+                <span class="item-score-num" style="color:#f57c00;">70</span>
+              </div>
+            </div>
+            <div class="review-item">
+              <span class="review-item-name">가격표 부착</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-wrap"><div class="bar-fill bar-low" style="width:55%;"></div></div>
+                <span class="item-score-num" style="color:#c62828;">55</span>
+              </div>
+            </div>
+            <div class="review-item">
+              <span class="review-item-name">청결 상태</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-wrap"><div class="bar-fill bar-mid" style="width:80%;"></div></div>
+                <span class="item-score-num" style="color:#f57c00;">80</span>
+              </div>
+            </div>
+          </div>
+          <div class="eval-score-row">
+            <span style="font-size:12px;font-weight:700;color:#aaa;margin-right:4px;">평가</span>
+            <button class="eval-btn" onclick="setEval(this)">우수 ★★★</button>
+            <button class="eval-btn" onclick="setEval(this)">양호 ★★</button>
+            <button class="eval-btn selected" onclick="setEval(this)">미흡 ★</button>
+          </div>
+          <div class="review-footer">
+            <input class="comment-input" placeholder="관리자 코멘트 입력..."/>
+            <button class="comment-send">전송</button>
+          </div>
+        </div>
+
+        <!-- 점검 카드 3 미평가 -->
+        <div class="review-card">
+          <div class="review-card-header">
+            <div>
+              <p class="review-branch">야탑점</p>
+              <p class="review-meta">축산 · 한우 1++ · 2026.03.10 · 박민준</p>
+            </div>
+            <span class="score-pill none">미평가</span>
+          </div>
+          <div class="review-items">
+            <div class="review-item">
+              <span class="review-item-name">진열 정확도</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-wrap"><div class="bar-fill bar-high" style="width:88%;"></div></div>
+                <span class="item-score-num" style="color:#2e7d32;">88</span>
+              </div>
+            </div>
+            <div class="review-item">
+              <span class="review-item-name">가격표 부착</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-wrap"><div class="bar-fill bar-high" style="width:100%;"></div></div>
+                <span class="item-score-num" style="color:#2e7d32;">100</span>
+              </div>
+            </div>
+          </div>
+          <div class="eval-score-row">
+            <span style="font-size:12px;font-weight:700;color:#aaa;margin-right:4px;">평가</span>
+            <button class="eval-btn" onclick="setEval(this)">우수 ★★★</button>
+            <button class="eval-btn" onclick="setEval(this)">양호 ★★</button>
+            <button class="eval-btn" onclick="setEval(this)">미흡 ★</button>
+          </div>
+          <div class="review-footer">
+            <input class="comment-input" placeholder="관리자 코멘트 입력..."/>
+            <button class="comment-send">전송</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .phone -->
+
+<!-- Manual Bottom Sheet -->
+<div class="overlay" id="manual-overlay" onclick="closeManual(event)">
+  <div class="sheet">
+    <div class="sheet-header">
+      <div class="sheet-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        사용 매뉴얼
+      </div>
+      <button class="sheet-close" onclick="closeManual()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <p style="padding:12px 24px 4px;font-size:12px;color:#aaa;">각 항목을 탭하면 자세한 설명을 볼 수 있어요.</p>
+    <div class="sheet-body">
+
+      <div class="manual-item">
+        <button class="manual-toggle" onclick="toggleManual(this)">
+          <div><p class="manual-toggle-title">① 메인 화면</p><p class="manual-toggle-sub">앱 시작 및 메뉴 선택</p></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="manual-content">
+          <div class="manual-step"><div class="step-num">1</div><p class="step-text">새 점검 등록 → VM / 광고 / 청소 점검 시작</p></div>
+          <div class="manual-step"><div class="step-num">2</div><p class="step-text">점검 월별 피드백 → 내가 등록한 점검 확인 / 수정 / 삭제</p></div>
+        </div>
+      </div>
+
+      <div class="manual-item">
+        <button class="manual-toggle" onclick="toggleManual(this)">
+          <div><p class="manual-toggle-title">② VM 점검 등록</p><p class="manual-toggle-sub">매장 진열 상태 점검</p></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="manual-content">
+          <div class="manual-step"><div class="step-num">1</div><p class="step-text">지점 / 연도 / 월 선택</p></div>
+          <div class="manual-step"><div class="step-num">2</div><p class="step-text">빨간 숫자 뱃지 = 아직 점검 미완료 상품</p></div>
+          <div class="manual-step"><div class="step-num">3</div><p class="step-text">상품 선택 시 가이드 이미지 확인 (탭하면 확대 가능)</p></div>
+          <div class="manual-step"><div class="step-num">4</div><p class="step-text">항목별 우수(○) / 미흡(✕) 선택 후 현장 사진 첨부</p></div>
+          <div class="manual-step"><div class="step-num">5</div><p class="step-text">제출 버튼 클릭 → 점검 완료</p></div>
+        </div>
+      </div>
+
+      <div class="manual-item">
+        <button class="manual-toggle" onclick="toggleManual(this)">
+          <div><p class="manual-toggle-title">③ 광고 점검 등록</p><p class="manual-toggle-sub">광고물 운영 상태 점검</p></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="manual-content">
+          <div class="manual-step"><div class="step-num">1</div><p class="step-text">상단 [광고 점검] 탭 선택</p></div>
+          <div class="manual-step"><div class="step-num">2</div><p class="step-text">광고 영상이 있는 경우 보라색 [영상] 버튼 → 다운로드 가능</p></div>
+          <div class="manual-step"><div class="step-num">3</div><p class="step-text">항목별 우수(○) / 미흡(✕) 선택 후 사진 첨부</p></div>
+        </div>
+      </div>
+
+      <div class="manual-item">
+        <button class="manual-toggle" onclick="toggleManual(this)">
+          <div><p class="manual-toggle-title">④ 청소 점검 등록</p><p class="manual-toggle-sub">매장 구역별 청결 점검</p></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="manual-content">
+          <div class="manual-step"><div class="step-num">1</div><p class="step-text">지점 / 구역 / 점검 시간(오픈·마감) 선택</p></div>
+          <div class="manual-step"><div class="step-num">2</div><p class="step-text">항목별 정상 / 문제 선택</p></div>
+          <div class="manual-step"><div class="step-num">3</div><p class="step-text">임시 저장 가능 · 매일 자정 자동 초기화</p></div>
+        </div>
+      </div>
+
+      <div class="manual-item">
+        <button class="manual-toggle" onclick="toggleManual(this)">
+          <div><p class="manual-toggle-title">⑤ 점검 월별 피드백</p><p class="manual-toggle-sub">등록한 점검 내용 확인</p></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="manual-content">
+          <div class="manual-step"><div class="step-num">1</div><p class="step-text">지점 선택 후 월별 점검 카드 확인</p></div>
+          <div class="manual-step"><div class="step-num">2</div><p class="step-text">관리자 코멘트 확인 및 답글 작성 가능</p></div>
+          <div class="manual-step"><div class="step-num">3</div><p class="step-text">수정 / 삭제 가능</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const screens = ['screen-main','screen-new','screen-staff','screen-login'];
+const history = [];
+
+function goTo(id){
+  const cur = document.querySelector('.screen.active');
+  if(cur) cur.classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  history.push(id);
+  updateHeader(id);
+  window.scrollTo(0,0);
+}
+
+function goBack(){
+  if(history.length > 1){
+    history.pop();
+    const prev = history[history.length-1];
+    const cur = document.querySelector('.screen.active');
+    if(cur) cur.classList.remove('active');
+    document.getElementById(prev).classList.add('active');
+    updateHeader(prev);
+  } else {
+    goTo('screen-main');
+  }
+  window.scrollTo(0,0);
+}
+
+function updateHeader(id){
+  const titles = {
+    'screen-main': 'KIMS CLUB',
+    'screen-new': '새 점검 등록',
+    'screen-staff': '점검 월별 피드백',
+    'screen-login': '관리자 로그인',
+    'screen-admin': '관리자 메뉴'
+  };
+  document.getElementById('header-title').textContent = titles[id] || 'KIMS CLUB';
+  const backBtn = document.getElementById('header-back');
+  backBtn.style.visibility = id === 'screen-main' ? 'hidden' : 'visible';
+}
+
+function selectMonth(btn, m){
+  document.querySelectorAll('.month-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function switchTab(type){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active','active-ad','active-clean'));
+  const map = {vm:'tab-vm', ad:'tab-ad', clean:'tab-clean'};
+  const cls = {vm:'active', ad:'active-ad', clean:'active-clean'};
+  document.getElementById(map[type]).classList.add(cls[type]);
+}
+
+function onBranchChange(val){
+  const empty = document.getElementById('new-empty');
+  const list = document.getElementById('new-category-list');
+  const meta = document.getElementById('cat-meta');
+  if(val){
+    empty.style.display='none';
+    list.style.display='flex';
+    const month = document.querySelector('#month-scroll .month-btn.active')?.textContent || '3월';
+    meta.textContent = `2026년 ${month} · ${val}점 · VM 점검`;
+  } else {
+    empty.style.display='flex';
+    list.style.display='none';
+  }
+}
+
+function togglePw(){
+  const inp = document.getElementById('pw-input');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function doLogin(){
+  const val = document.getElementById('pw-input').value;
+  if(val === 'vmd12!'){
+    document.getElementById('pw-input').value='';
+    goTo('screen-admin');
+  } else if(val.trim()){
+    alert('비밀번호가 올바르지 않습니다.');
+    document.getElementById('pw-input').value='';
+    document.getElementById('pw-input').focus();
+  } else {
+    document.getElementById('pw-input').focus();
+  }
+}
+
+function openManual(){
+  document.getElementById('manual-overlay').classList.add('open');
+}
+function closeManual(e){
+  if(!e || e.target === document.getElementById('manual-overlay')){
+    document.getElementById('manual-overlay').classList.remove('open');
+  }
+}
+function toggleManual(btn){
+  const content = btn.nextElementSibling;
+  const arrow = btn.querySelector('svg');
+  const isOpen = content.classList.contains('open');
+  document.querySelectorAll('.manual-content.open').forEach(c=>{
+    c.classList.remove('open');
+    c.previousElementSibling.querySelector('svg').style.transform='';
+  });
+  if(!isOpen){
+    content.classList.add('open');
+    arrow.style.transform='rotate(180deg)';
+  }
+}
+
+
+function switchAdminTab(tab){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('atab-'+tab).classList.add('active');
+  document.getElementById('apanel-'+tab).classList.add('active');
+}
+
+function filterCat(btn, cat){
+  btn.closest('.admin-filter').querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function filterDash(val){
+  // 실제 필터링 로직 (샘플)
+}
+
+function setEval(btn){
+  const row = btn.closest('.eval-score-row');
+  row.querySelectorAll('.eval-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const card = btn.closest('.review-card');
+  const pill = card.querySelector('.score-pill');
+  pill.className='score-pill';
+  if(btn.textContent.includes('우수')){pill.classList.add('high');pill.textContent='우수 ★★★';}
+  else if(btn.textContent.includes('양호')){pill.classList.add('mid');pill.textContent='양호 ★★';}
+  else{pill.classList.add('low');pill.textContent='미흡 ★';}
+}
+
+// Init
+goTo('screen-main');
+history.length = 0;
+history.push('screen-main');
+</script>
+</body>
+</html>
